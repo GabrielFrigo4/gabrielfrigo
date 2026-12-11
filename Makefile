@@ -12,48 +12,54 @@ NODE       ?= node
 GIT        ?= git
 TARGET_DIR ?= build
 
-.PHONY: all help dev build preview format prettier lint check hooks test ci clean deploy
+.PHONY: actions actions-audit actions-logs actions-logs-all actions-rerun actions-cancel ci all help dev build preview format prettier lint check hooks test ci clean deploy
 
 all: help
+
+ACTIONS_REPOS = .
+UI            = sh .scripts/ui.sh
 
 ### ================================
 ### HELP & DOCUMENTATION
 ### ================================
 help:
-	_e=$$'\e'; \
-	cmd() { printf "    $${_e}[36mmake %-22s$${_e}[0m %s\n" "$$1" "$$2"; }; \
-	sec() { printf "\n  $${_e}[1;33m%s$${_e}[0m\n" "$$1"; }; \
-	printf "\n  $${_e}[1;37mGabriel Frigo — Static Portfolio (SvelteKit)$${_e}[0m\n"; \
-	printf "  ============================================================\n"; \
-	sec "Desenvolvimento & Build:"; \
-	cmd "dev"            "Inicia servidor de desenvolvimento local (Vite)"; \
-	cmd "build"          "Compila o site estático via @sveltejs/adapter-static"; \
-	cmd "preview"        "Pré-visualiza os arquivos estáticos de build/"; \
-	cmd "deploy"         "Executa build e envia os artefatos para o servidor"; \
-	sec "Qualidade & Governança:"; \
-	cmd "format"         "Formata arquivos com Prettier"; \
-	cmd "prettier"       "Formata arquivos com Prettier"; \
-	cmd "lint"           "Valida formatação com Prettier"; \
-	cmd "check"          "Executa validações estáticas e linter"; \
-	cmd "hooks"          "Configura e ativa os quality gates locais (.githooks)"; \
-	cmd "test"           "Executa o ciclo completo de validação e compilação"; \
-	cmd "ci"             "Target de integração contínua (Quality Gate)"; \
-	sec "Manutenção:"; \
-	cmd "clean"          "Remove diretórios de build e cache (.svelte-kit)"; \
-	echo ""
+	. ./.scripts/ui.sh; \
+	printf "\n  Gabriel Frigo — Static Portfolio (SvelteKit)\n"; \
+	_ui_help_sec "Desenvolvimento & Build:"; \
+	_ui_help_cmd "dev"            "Inicia servidor de desenvolvimento local (Vite)"; \
+	_ui_help_cmd "build"          "Compila o site estático via @sveltejs/adapter-static"; \
+	_ui_help_cmd "preview"        "Pré-visualiza os arquivos estáticos de build/"; \
+	_ui_help_cmd "deploy"         "Executa build e envia os artefatos para o servidor"; \
+	_ui_help_sec "Qualidade & Governança:"; \
+	_ui_help_cmd "format"         "Formata arquivos com Prettier"; \
+	_ui_help_cmd "prettier"       "Formata arquivos com Prettier"; \
+	_ui_help_cmd "lint"           "Valida formatação com Prettier"; \
+	_ui_help_cmd "check"          "Executa validações estáticas e linter"; \
+	_ui_help_cmd "hooks"          "Configura e ativa os quality gates locais (.githooks)"; \
+	_ui_help_cmd "test"           "Executa o ciclo completo de validação e compilação"; \
+	_ui_help_cmd "ci"             "Target de integração contínua (Quality Gate)"; \
+	_ui_help_sec "Manutenção:"; \
+	_ui_help_cmd "clean"          "Remove diretórios de build e cache (.svelte-kit)"; \
+	_ui_help_sec "CI/CD & GitHub Actions:"; \
+	_ui_help_cmd "actions"          "Resumo enxuto dos últimos runs de CI/CD (via gh)"; \
+	_ui_help_cmd "actions-audit"    "Auditoria estruturada de CI/CD (jobs, falhas e sinais)"; \
+	_ui_help_cmd "actions-logs"     "Exibe logs de falha dos últimos runs (via gh)"; \
+	_ui_help_cmd "actions-logs-all" "Exibe log completo de todos os últimos runs (via gh)"; \
+	_ui_help_cmd "actions-rerun"    "Re-executa apenas jobs falhos/cancelados"; \
+	_ui_help_cmd "actions-cancel"   "Cancela todos os runs ativos/travados"; \
+	printf '\n'
 
 ### ================================
 ### DEVELOPMENT & BUILD
 ### ================================
 dev:
-	printf "🚀 Iniciando servidor de desenvolvimento SvelteKit...\n"
+	$(UI) step "Iniciando servidor de desenvolvimento SvelteKit..."
 	$(NPM) run dev
 
 build:
-	printf "⚡ Compilando site estático com SvelteKit...\n"
+	$(UI) step "Compilando site estático com SvelteKit..."
 	$(NPM) run build
-	printf "✅ Build estático gerado com sucesso em build/\n"
-
+	$(UI) ok "Build estático gerado com sucesso em build/"
 preview: build
 	printf "👀 Iniciando pré-visualização de build/...\n"
 	$(NPM) run preview
@@ -67,13 +73,13 @@ deploy: build
 ### CODE QUALITY & FORMATTING
 ### ================================
 format:
-	printf "🎨 Formatando arquivos com Prettier...\n"
+	$(UI) step "Formatando arquivos com Prettier..."
 	$(NPM) run format
 
 prettier: format
 
 lint check:
-	printf "🔍 Verificando formatação com Prettier...\n"
+	$(UI) step "Verificando formatação com Prettier..."
 	$(NPM) run lint
 
 ### ================================
@@ -83,16 +89,38 @@ hooks:
 	printf "⚓ Configurando Git Hooks em .githooks/...\n"
 	chmod 0755 .githooks/* 2> "/dev/null" || true
 	$(GIT) config core.hooksPath .githooks
-	printf "✅ Quality gates locais ativados!\n"
-
+	$(UI) ok "Quality gates locais ativados!"
 test ci: lint build
-	printf "✅ Pipeline de validação concluído com sucesso!\n"
-
+	$(UI) ok "Pipeline de validação concluído com sucesso!"
 ### ================================
 ### CLEANUP
 ### ================================
 clean:
-	printf "🧹 Limpando artefatos de compilação, caches e .venv...\n"
+	$(UI) step "Limpando artefatos de compilação, caches e .venv..."
 	rm -rf build .svelte-kit .venv
 	find . -type d -name "__pycache__" -exec rm -rf {} + 2> "/dev/null" || true
-	printf "✅ Workspace limpo!\n"
+	$(UI) ok "Workspace limpo!"
+
+ci: format
+	$(UI) ok "Pipeline local CI concluído"
+
+### ================================
+### GITHUB ACTIONS CLI
+### ================================
+actions:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py summary $(ACTIONS_REPOS)
+
+actions-audit:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py audit $(ACTIONS_REPOS)
+
+actions-logs:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py logs-failed $(ACTIONS_REPOS)
+
+actions-logs-all:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py logs-all $(ACTIONS_REPOS)
+
+actions-rerun:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py rerun $(ACTIONS_REPOS)
+
+actions-cancel:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py cancel $(ACTIONS_REPOS)

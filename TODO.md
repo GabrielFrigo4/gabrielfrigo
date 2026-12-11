@@ -213,7 +213,7 @@ deploy:
 
 ---
 
-## 📌 Outras Tarefas do Backlog
+## 📌 Backlog & Próximas Evoluções
 
 - [x] **Geometria Estável de Botões:** Eliminar jitter de largura/altura nas transições de estado no chat web.
 - [x] **Ícones Vetoriais SVG Nativos:** Banir glifos Unicode (`↵`, `⏹`) e pacotes de ícones externos do npm em favor de SVGs inline nativos.
