@@ -101,7 +101,6 @@ clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} + 2> "/dev/null" || true
 	$(UI) ok "Workspace limpo!"
 
-ci: format
 	$(UI) ok "Pipeline local CI concluído"
 
 ### ================================

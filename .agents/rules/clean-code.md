@@ -1,3 +1,7 @@
+---
+description: Clean Code and Maintainability Standards
+---
+
 # 🧼 Clean Code & Diretrizes de Desenvolvimento Web
 
 Diretrizes canônicas para o repositório do portfólio web de Gabriel Frigo:
