@@ -29,8 +29,6 @@
 	let showProgress = $state(false);
 
 	let activeModelName = $state("Nenhum");
-	let speed = $state("0.0");
-	let tokens = $state(0);
 
 	let prompt = $state("");
 	let markedInstance = $state(null);
@@ -253,8 +251,6 @@
 					const elapsedSec = (performance.now() - startTime) / 1000;
 					const tokPerSec = (tokenCount / Math.max(elapsedSec, 0.001)).toFixed(1);
 
-					speed = tokPerSec;
-					tokens = tokenCount;
 
 					messages[assistantIndex] = {
 						role: "assistant",
@@ -292,10 +288,10 @@
 	function clearChat() {
 		messages = [];
 		messageHistory = buildInitialHistory();
-		tokens = 0;
-		speed = "0.0";
 	}
 </script>
+
+<svelte:window onkeydown={(e) => { if (e.key === "Escape" && isPromptModalOpen) isPromptModalOpen = false; }} />
 
 <svelte:head>
 	<title>Sovereign WebGPU Chat | Gabriel Frigo</title>
@@ -353,7 +349,6 @@
 		onclick={(e) => {
 			if (e.target === e.currentTarget) isPromptModalOpen = false;
 		}}
-		onkeydown={(e) => e.key === "Escape" && (isPromptModalOpen = false)}
 		role="presentation"
 	>
 		<div

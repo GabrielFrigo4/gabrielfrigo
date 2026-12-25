@@ -90,7 +90,16 @@ hooks:
 	chmod 0755 .githooks/* 2> "/dev/null" || true
 	$(GIT) config core.hooksPath .githooks
 	$(UI) ok "Quality gates locais ativados!"
-test ci: lint build
+audit:
+	$(UI) step "Executando auditoria estática (shell, JS e ativos SEO)..."
+	sh -n update-server.sh
+	$(NODE) --check src/lib/chat/markdown.js src/lib/chat/webllm.js src/lib/data/phrases.js src/lib/data/projects.js src/lib/data/hubs.js src/lib/data/stack.js src/lib/data/aphorisms.js src/lib/data/discoveries.js
+	test -f static/assets/og-image.png
+	test -f static/robots.txt
+	test -f static/sitemap.xml
+	$(UI) ok "Auditoria estática aprovada!"
+
+test ci: lint audit build
 	$(UI) ok "Pipeline de validação concluído com sucesso!"
 ### ================================
 ### CLEANUP
@@ -101,7 +110,6 @@ clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} + 2> "/dev/null" || true
 	$(UI) ok "Workspace limpo!"
 
-	$(UI) ok "Pipeline local CI concluído"
 
 ### ================================
 ### GITHUB ACTIONS CLI

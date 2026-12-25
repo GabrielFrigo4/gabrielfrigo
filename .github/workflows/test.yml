@@ -36,6 +36,13 @@ jobs:
             - name: Install Dependencies
               run: npm ci
 
+            - name: Audit Shell & Static Assets
+              run: |
+                  sh -n update-server.sh
+                  test -f static/assets/og-image.png
+                  test -f static/robots.txt
+                  test -f static/sitemap.xml
+
             - name: Validate Svelte & App Formatting (Prettier)
               run: npm run lint
 
@@ -44,6 +51,7 @@ jobs:
 
             - name: Verify Static Artifacts
               run: |
-                  test -f build/index.html || { echo "❌ build/index.html not generated!"; exit 1; }
-                  test -f build/404.html || { echo "❌ build/404.html not generated!"; exit 1; }
-                  echo "✅ Static site built successfully with @sveltejs/adapter-static"
+                  for f in build/index.html build/404.html build/chat/index.html build/robots.txt build/sitemap.xml build/assets/og-image.png; do
+                      test -f "$f" || { echo "ERRO: $f não foi gerado!"; exit 1; }
+                  done
+                  echo "Build estático SvelteKit verificado com sucesso."

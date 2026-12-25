@@ -2,13 +2,17 @@
 set -eu
 
 DIR_TO_COPY="${1:-build}"
-
 SERVER_IP="${PERSONAL_SERVER_IP:-}"
-SERVER_USER="${PERSONAL_SERVER_USER:-}"
+SERVER_USER="${PERSONAL_SERVER_USER:-alpine}"
 SERVER_KEY="${PERSONAL_SERVER_KEY:-}"
 
-if [ -z "${SERVER_IP}" ] || [ -z "${SERVER_USER}" ]; then
-	echo "❌ Erro: PERSONAL_SERVER_IP ou PERSONAL_SERVER_USER não configurados no ambiente." >&2
+if [ -z "${SERVER_IP}" ]; then
+	echo "ERRO: PERSONAL_SERVER_IP não configurado no ambiente." >&2
+	exit 1
+fi
+
+if [ ! -d "${DIR_TO_COPY}" ]; then
+	echo "ERRO: Diretório '${DIR_TO_COPY}' não encontrado. Execute 'make build' antes." >&2
 	exit 1
 fi
 
@@ -25,18 +29,30 @@ if [ -z "${SERVER_KEY}" ] || [ ! -f "${SERVER_KEY}" ]; then
 fi
 
 USER_HOST="${SERVER_USER}@${SERVER_IP}"
-TARGET_PATH="/home/${SERVER_USER}/gabrielfrigo/${DIR_TO_COPY}"
-PARENT_DIR="$(dirname "${TARGET_PATH}")"
+BASE_DIR="/home/${SERVER_USER}/gabrielfrigo"
+TARGET_PATH="${BASE_DIR}/build"
+STAGING_PATH="${BASE_DIR}/.build-staging-$$"
+PREV_PATH="${BASE_DIR}/.build-prev-$$"
 
-echo "🚀 Enviando ${DIR_TO_COPY} para ${USER_HOST}:${TARGET_PATH}..."
+_ssh() {
+	if [ -n "${SERVER_KEY}" ] && [ -f "${SERVER_KEY}" ]; then
+		chmod 0600 "${SERVER_KEY}" 2>"/dev/null" || true
+		ssh -i "${SERVER_KEY}" "${USER_HOST}" "$@"
+	else
+		ssh "${USER_HOST}" "$@"
+	fi
+}
 
-if [ -n "${SERVER_KEY}" ] && [ -f "${SERVER_KEY}" ]; then
-	chmod 0600 "${SERVER_KEY}" 2> "/dev/null" || true
-	ssh -i "${SERVER_KEY}" "${USER_HOST}" "mkdir -p \"${PARENT_DIR}\" && rm -rf \"${TARGET_PATH}\""
-	scp -r -i "${SERVER_KEY}" "${DIR_TO_COPY}" "${USER_HOST}:${TARGET_PATH}"
-else
-	ssh "${USER_HOST}" "mkdir -p \"${PARENT_DIR}\" && rm -rf \"${TARGET_PATH}\""
-	scp -r "${DIR_TO_COPY}" "${USER_HOST}:${TARGET_PATH}"
+echo "Enviando ${DIR_TO_COPY} de forma atômica para ${USER_HOST}:${TARGET_PATH}..."
+
+tar -C "${DIR_TO_COPY}" -czf - . | _ssh "set -eu
+mkdir -p '${BASE_DIR}' '${STAGING_PATH}'
+tar -C '${STAGING_PATH}' -xzf -
+rm -rf '${PREV_PATH}'
+if [ -d '${TARGET_PATH}' ]; then
+	mv '${TARGET_PATH}' '${PREV_PATH}'
 fi
+mv '${STAGING_PATH}' '${TARGET_PATH}'
+rm -rf '${PREV_PATH}'"
 
-echo "✅ Deploy concluído com sucesso!"
+echo "Deploy atômico concluído com sucesso!"

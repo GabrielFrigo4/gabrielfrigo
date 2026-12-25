@@ -3,7 +3,7 @@ let webllmModule = null;
 export async function getWebLLM() {
 	if (webllmModule) return webllmModule;
 	try {
-		webllmModule = await import(/* @vite-ignore */ "https://esm.run/@mlc-ai/web-llm");
+		webllmModule = await import(/* @vite-ignore */ "https://esm.run/@mlc-ai/web-llm@0.2.79");
 		return webllmModule;
 	} catch (err) {
 		console.error("Falha ao carregar WebLLM:", err);
@@ -133,16 +133,6 @@ export async function checkWebGPU() {
 		} else {
 			cleanName = hasF16 ? "Hardware GPU" : "GPU (f32)";
 		}
-
-		console.log("[WebGPU Diagnostics]", {
-			webgpuInfo: info,
-			webglRenderer,
-			detectedDevice,
-			isSoftware,
-			hasF16,
-			isFallbackAdapter: adapter.isFallbackAdapter,
-			cleanName,
-		});
 
 		return {
 			supported: true,

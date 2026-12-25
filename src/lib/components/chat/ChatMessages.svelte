@@ -178,7 +178,7 @@
 				<div class="msg-header">
 					<div class="msg-author-group">
 						{#if msg.role === "user"}
-							<span class="author-name author-user">gabriel</span>
+							<span class="author-name author-user">você</span>
 						{:else}
 							<span class="author-symbol">λ</span>
 							<span class="author-name author-ai"
