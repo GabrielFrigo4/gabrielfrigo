@@ -3,7 +3,9 @@ let webllmModule = null;
 export async function getWebLLM() {
 	if (webllmModule) return webllmModule;
 	try {
-		webllmModule = await import(/* @vite-ignore */ "https://esm.run/@mlc-ai/web-llm@0.2.79");
+		webllmModule = await import(
+			/* @vite-ignore */ "https://esm.run/@mlc-ai/web-llm@0.2.79"
+		);
 		return webllmModule;
 	} catch (err) {
 		console.error("Falha ao carregar WebLLM:", err);

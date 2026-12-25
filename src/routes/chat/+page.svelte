@@ -251,7 +251,6 @@
 					const elapsedSec = (performance.now() - startTime) / 1000;
 					const tokPerSec = (tokenCount / Math.max(elapsedSec, 0.001)).toFixed(1);
 
-
 					messages[assistantIndex] = {
 						role: "assistant",
 						sender: activeModelName || "Assistente Local",
@@ -291,7 +290,11 @@
 	}
 </script>
 
-<svelte:window onkeydown={(e) => { if (e.key === "Escape" && isPromptModalOpen) isPromptModalOpen = false; }} />
+<svelte:window
+	onkeydown={(e) => {
+		if (e.key === "Escape" && isPromptModalOpen) isPromptModalOpen = false;
+	}}
+/>
 
 <svelte:head>
 	<title>Sovereign WebGPU Chat | Gabriel Frigo</title>

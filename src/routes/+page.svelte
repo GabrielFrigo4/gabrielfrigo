@@ -99,7 +99,9 @@
 		selectedCategory = "all";
 		highlightedProjectId = id;
 		setTimeout(() => {
-			document.getElementById(`project-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+			document
+				.getElementById(`project-${id}`)
+				?.scrollIntoView({ behavior: "smooth", block: "center" });
 		}, 60);
 		clearTimeout(highlightTimer);
 		highlightTimer = setTimeout(() => {
@@ -110,7 +112,9 @@
 	function focusHub(name) {
 		highlightedHubId = name;
 		setTimeout(() => {
-			document.getElementById(`hub-${name}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+			document
+				.getElementById(`hub-${name}`)
+				?.scrollIntoView({ behavior: "smooth", block: "center" });
 		}, 60);
 		clearTimeout(hubHighlightTimer);
 		hubHighlightTimer = setTimeout(() => {
