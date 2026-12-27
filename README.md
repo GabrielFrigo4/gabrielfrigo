@@ -79,20 +79,24 @@ make hooks
 make dev
 make build
 make preview
+make deploy
 ```
+
+A publicação em produção (`https://gabrielfrigo.dev.br`) é executada via `make deploy` (`.scripts/deploy.py`, Python 3.11+ stdlib puro, Windows/Linux/FreeBSD sem MSYS2), com staging atômico e rollback no servidor **Alpine Linux + Caddy**. Veja detalhes em [`INFRASTRUCTURE.md`](INFRASTRUCTURE.md).
 
 ---
 
-## 🧭 O Sexteto Federado
+## 🧭 O Ecossistema Federado
 
-| Repositório       | Papel                                                          | Link                                                                      |
-| :---------------- | :------------------------------------------------------------- | :------------------------------------------------------------------------ |
-| **`environment`** | Orquestrador de estações de trabalho e dotfiles soberanos      | [GabrielFrigo4/environment](https://github.com/GabrielFrigo4/environment) |
-| **`foundation`**  | Utilitários de sistema C99/POSIX.1 e preservação digital       | [GabrielFrigo4/foundation](https://github.com/GabrielFrigo4/foundation)   |
-| **`research`**    | Pesquisa acadêmica em Otimização Combinatória (PIBIC)          | [GabrielFrigo4/research](https://github.com/GabrielFrigo4/research)       |
-| **`training`**    | Maratonas de programação competitiva (ICPC 2026) & cpt CLI     | [GabrielFrigo4/training](https://github.com/GabrielFrigo4/training)       |
-| **`personal`**    | Laboratório de computação gráfica e Standard BSD Library (C23) | [GabrielFrigo4/personal](https://github.com/GabrielFrigo4/personal)       |
-| **`venture`**     | Produtos digitais de mercado e roteirização com OR-Tools       | [GabrielFrigo4/venture](https://github.com/GabrielFrigo4/venture)         |
+| Repositório       | Subdomínio / Hub           | Papel                                                          | Link                                                                      |
+| :---------------- | :------------------------- | :------------------------------------------------------------- | :------------------------------------------------------------------------ |
+| **`environment`** | `env.gabrielfrigo.dev.br`  | Orquestrador de estações de trabalho e dotfiles soberanos      | [GabrielFrigo4/environment](https://github.com/GabrielFrigo4/environment) |
+| **`foundation`**  | `fnd.gabrielfrigo.dev.br`  | Utilitários de sistema C99/POSIX.1 e preservação digital       | [GabrielFrigo4/foundation](https://github.com/GabrielFrigo4/foundation)   |
+| **`personal`**    | `lab.gabrielfrigo.dev.br`  | Laboratório de computação gráfica e Standard BSD Library (C23) | [GabrielFrigo4/personal](https://github.com/GabrielFrigo4/personal)       |
+| **`research`**    | `flow.gabrielfrigo.dev.br` | Pesquisa acadêmica em Otimização Combinatória (PIBIC)          | [GabrielFrigo4/research](https://github.com/GabrielFrigo4/research)       |
+| **`education`**   | `edu.gabrielfrigo.dev.br`  | Acervo educacional, tutoria e materiais de estudo              | [GabrielFrigo4/environment](https://github.com/GabrielFrigo4/environment) |
+| **`venture`**     | `vnt.gabrielfrigo.dev.br`  | Produtos digitais de mercado e roteirização com OR-Tools       | [GabrielFrigo4/venture](https://github.com/GabrielFrigo4/venture)         |
+| **`training`**    | `ctf.gabrielfrigo.dev.br`  | Maratonas de programação competitiva (ICPC 2026) & PolyCTF     | [GabrielFrigo4/training](https://github.com/GabrielFrigo4/training)       |
 
 ---
 

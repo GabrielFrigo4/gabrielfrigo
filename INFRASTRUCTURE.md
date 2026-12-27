@@ -46,7 +46,7 @@ gabrielfrigo.dev.br, www.gabrielfrigo.dev.br, resume.gabrielfrigo.dev.br {
 }
 
 game.gabrielfrigo.dev.br {
-	reverse_proxy [::1]:35441
+	reverse_proxy 127.0.0.1:35441
 }
 ```
 
@@ -65,4 +65,4 @@ tail -n 50 /var/log/caddy/access.log
 
 ## 🚀 5. Fluxo de Publicação Atômica (`make deploy`)
 
-O script [`update-server.sh`](update-server.sh) empacota `build/` via `tar -czf -`, extrai em um diretório temporário `.build-staging-<pid>` no servidor Alpine e realiza troca atômica via `mv`, eliminando qualquer janela de indisponibilidade durante o deploy.
+O script [`.scripts/deploy.py`](.scripts/deploy.py) (Python 3.11+ stdlib puro, compatível com Windows, Linux e FreeBSD sem MSYS2) empacota `build/` via `tarfile` (PAX/gzip), envia pelo cliente `ssh` nativo, extrai em um diretório temporário `.build-staging-<pid>` no servidor **Alpine Linux + Caddy** e realiza troca atômica via `mv` com rollback automático em caso de falha.
