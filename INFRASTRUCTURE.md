@@ -13,7 +13,7 @@ O ecossistema opera em uma instância **Alpine Linux** (OpenRC) gerenciada via `
 | **`gabrielfrigo.dev.br`**        | Portfólio oficial e WebGPU Chat     | Arquivos estáticos (`/home/alpine/gabrielfrigo/build`) | HTTP/2, HTTP/3 (QUIC), TLS 1.3   |
 | **`www.gabrielfrigo.dev.br`**    | Alias canônico para a raiz          | Arquivos estáticos (`/home/alpine/gabrielfrigo/build`) | HTTP/2, HTTP/3 (QUIC), TLS 1.3   |
 | **`resume.gabrielfrigo.dev.br`** | Acesso direto ao acervo curricular  | Arquivos estáticos (`/home/alpine/gabrielfrigo/build`) | HTTP/2, HTTP/3 (QUIC), TLS 1.3   |
-| **`game.gabrielfrigo.dev.br`**   | Laboratório de Sistemas (unix-sock) | Reverse proxy para `[::1]:35441` (Binário C23)         | HTTP/2, HTTP/3, Berkeley Sockets |
+| **`game.gabrielfrigo.dev.br`**   | Laboratório de Sistemas (unix-sock) | Reverse proxy para `127.0.0.1:35441` (Binário C23)     | HTTP/2, HTTP/3, Berkeley Sockets |
 
 ## 📜 3. O Caddyfile Canônico de Produção
 
