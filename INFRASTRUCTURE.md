@@ -11,10 +11,10 @@
 
 ## 🧭 2. Mapeamento Atual (Portfolio & Backend Pessoal)
 
-| Domínio                        | Papel Arquitetural                  | Hospedagem Primária                           | Protocolos                       |
-| :----------------------------- | :---------------------------------- | :-------------------------------------------- | :------------------------------- |
-| **`home.gabrielfrigo.dev.br`** | Portfólio oficial e WebGPU Chat     | GitHub Pages (`.github/workflows/pages.yml`)  | HTTP/2, TLS automático, CDN      |
-| **`game.gabrielfrigo.dev.br`** | Laboratório de Sistemas (unix-sock) | VPS 1 Caddy → `127.0.0.1:35441` (Binário C23) | HTTP/2, HTTP/3, Berkeley Sockets |
+| Domínio                        | Papel Arquitetural                     | Hospedagem Primária                           | Protocolos                       |
+| :----------------------------- | :------------------------------------- | :-------------------------------------------- | :------------------------------- |
+| **`home.gabrielfrigo.dev.br`** | Portfólio oficial e WebGPU Chat        | GitHub Pages (`.github/workflows/pages.yml`)  | HTTP/2, TLS automático, CDN      |
+| **`game.gabrielfrigo.dev.br`** | Laboratório de Sistemas (posix-socket) | VPS 1 Caddy → `127.0.0.1:35441` (Binário C23) | HTTP/2, HTTP/3, Berkeley Sockets |
 
 ## 📜 3. Caddyfile de Referência (VPS 1 / Backends)
 

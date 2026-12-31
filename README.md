@@ -88,15 +88,15 @@ A publicação oficial em arquitetura **Static-First** (`https://home.gabrielfri
 
 ## 🧭 O Ecossistema Federado
 
-| Repositório       | Subdomínio / Hub           | Papel                                                         | Link                                                                        |
-| :---------------- | :------------------------- | :------------------------------------------------------------ | :-------------------------------------------------------------------------- |
-| **`portfolio`**   | `home.gabrielfrigo.dev.br` | Portfólio oficial SvelteKit (GitHub Pages)                    | [GabrielFrigo4/gabrielfrigo](https://github.com/GabrielFrigo4/gabrielfrigo) |
-| **`environment`** | `env.gabrielfrigo.dev.br`  | Orquestrador de estações de trabalho e instaladores estáticos | [GabrielFrigo4/environment](https://github.com/GabrielFrigo4/environment)   |
-| **`foundation`**  | `fnd.gabrielfrigo.dev.br`  | Utilitários de sistema C23/POSIX.1 e preservação digital      | [GabrielFrigo4/foundation](https://github.com/GabrielFrigo4/foundation)     |
-| **`personal`**    | `hub.gabrielfrigo.dev.br`  | Portal do ecossistema, computação gráfica e SBL (C23)         | [GabrielFrigo4/personal](https://github.com/GabrielFrigo4/personal)         |
-| **`research`**    | `lab.gabrielfrigo.dev.br`  | Pesquisa acadêmica PIBIC/UFABC (`flow.` para Network Flow)    | [GabrielFrigo4/research](https://github.com/GabrielFrigo4/research)         |
-| **`training`**    | `edu.gabrielfrigo.dev.br`  | Maratonas de programação (ICPC) e PolyCTF (`ctf.`)            | [GabrielFrigo4/training](https://github.com/GabrielFrigo4/training)         |
-| **`venture`**     | `vnt.gabrielfrigo.dev.br`  | Produtos digitais, OptiLaser e Orbs                           | [GabrielFrigo4/venture](https://github.com/GabrielFrigo4/venture)           |
+| Repositório       | Subdomínio / Hub           | Papel                                                         | Link                                                                      |
+| :---------------- | :------------------------- | :------------------------------------------------------------ | :------------------------------------------------------------------------ |
+| **`portfolio`**   | `home.gabrielfrigo.dev.br` | Portfólio oficial SvelteKit (GitHub Pages)                    | [GabrielFrigo4/portfolio](https://github.com/GabrielFrigo4/portfolio)     |
+| **`environment`** | `env.gabrielfrigo.dev.br`  | Orquestrador de estações de trabalho e instaladores estáticos | [GabrielFrigo4/environment](https://github.com/GabrielFrigo4/environment) |
+| **`foundation`**  | `fnd.gabrielfrigo.dev.br`  | Utilitários de sistema C23/POSIX.1 e preservação digital      | [GabrielFrigo4/foundation](https://github.com/GabrielFrigo4/foundation)   |
+| **`personal`**    | `hub.gabrielfrigo.dev.br`  | Portal do ecossistema, computação gráfica e SBL (C23)         | [GabrielFrigo4/personal](https://github.com/GabrielFrigo4/personal)       |
+| **`research`**    | `lab.gabrielfrigo.dev.br`  | Pesquisa acadêmica PIBIC/UFABC (`flow.` para Network Flow)    | [GabrielFrigo4/research](https://github.com/GabrielFrigo4/research)       |
+| **`training`**    | `edu.gabrielfrigo.dev.br`  | Maratonas de programação (ICPC) e PolyCTF (`ctf.`)            | [GabrielFrigo4/training](https://github.com/GabrielFrigo4/training)       |
+| **`venture`**     | `vnt.gabrielfrigo.dev.br`  | Produtos digitais, OptiLaser e Orbs                           | [GabrielFrigo4/venture](https://github.com/GabrielFrigo4/venture)         |
 
 ---
 

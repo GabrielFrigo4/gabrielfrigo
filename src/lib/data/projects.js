@@ -31,7 +31,7 @@ export const projects = [
 		desc: "Servidor web concorrente implementado do zero em C23 explorando primitivas puras de File Descriptors (poll/sockets), PBKDF2/HMAC-SHA256 e multi-processamento POSIX.1.",
 		tags: ["C23", "POSIX.1", "Berkeley Sockets", "OpenSSL", "OpenRC"],
 		link: "https://game.gabrielfrigo.dev.br",
-		repo: "https://github.com/GabrielFrigo4/unix-sock",
+		repo: "https://github.com/GabrielFrigo4/posix-socket",
 	},
 	{
 		id: "sbl",
@@ -39,7 +39,7 @@ export const projects = [
 		title: "Standard BSD Library (SBL)",
 		desc: "Implementação defensiva de bibliotecas de sistema BSD em C23 moderno com compilação hermética bmake, libc limpa e ausência total de comportamentos indefinidos.",
 		tags: ["C23", "BSD 3-Clause", "bmake", "FreeBSD", "POSIX.1-2024"],
-		repo: "https://github.com/GabrielFrigo4/SBL",
+		repo: "https://github.com/GabrielFrigo4/bsd-library",
 	},
 	{
 		id: "rng",
@@ -56,7 +56,7 @@ export const projects = [
 		desc: "Inferência local na GPU via WebGPU e WebLLM sem servidores na nuvem: Qwen 3.5, DeepSeek R1, Phi-4 e Ministral 3 com streaming, telemetria em tempo real e raciocínio analítico <think>.",
 		tags: ["WebGPU", "WebLLM", "WASM", "Client-Side", "Qwen 3.5", "DeepSeek R1"],
 		link: "/chat/",
-		repo: "https://github.com/GabrielFrigo4/gabrielfrigo",
+		repo: "https://github.com/GabrielFrigo4/portfolio",
 	},
 	{
 		id: "optilaser",
