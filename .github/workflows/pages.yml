@@ -1,0 +1,69 @@
+name: Pages
+
+on:
+    push:
+        branches: [main]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+concurrency:
+    group: pages-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+    build:
+        name: 🏗️ Build SvelteKit Static Site
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: "lts/*"
+                  cache: "npm"
+
+            - name: Install Dependencies
+              run: npm ci
+
+            - name: Build Static SvelteKit Site
+              run: npm run build
+
+            - name: Prepare GitHub Pages Metadata
+              run: |
+                  set -eu
+                  printf 'home.gabrielfrigo.dev.br\n' > build/CNAME
+                  : > build/.nojekyll
+                  for f in build/index.html build/404.html build/chat/index.html build/robots.txt build/sitemap.xml build/assets/og-image.png build/CNAME build/.nojekyll; do
+                      test -f "$f" || { echo "ERRO: $f não foi gerado!"; exit 1; }
+                  done
+
+            - name: Setup Pages
+              uses: actions/configure-pages@v5
+
+            - name: Upload Artifact
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: build
+
+    deploy:
+        name: 🌐 Deploy GitHub Pages
+        needs: build
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4

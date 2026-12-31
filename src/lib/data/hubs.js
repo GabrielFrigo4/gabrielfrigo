@@ -12,7 +12,7 @@ export const hubs = [
 		title: "Foundation Hub",
 		desc: "Utilitários de sistema C99/POSIX.1, elevação de privilégios segura (rtdo/rtgo) e preservação digital técnica de obras fundacionais.",
 		badge: "Pilar Fundacional",
-		url: "https://github.com/GabrielFrigo4/foundation",
+		url: "https://fnd.gabrielfrigo.dev.br",
 		color: "#ffa657",
 	},
 	{
@@ -20,7 +20,7 @@ export const hubs = [
 		title: "Research Hub",
 		desc: "Pesquisa acadêmica PIBIC/UFABC em Otimização Combinatória, Grafos, Network Flows e monografia em LaTeX.",
 		badge: "Ciência & Teoria",
-		url: "https://github.com/GabrielFrigo4/research",
+		url: "https://lab.gabrielfrigo.dev.br",
 		color: "#7ee787",
 	},
 	{
@@ -28,7 +28,7 @@ export const hubs = [
 		title: "Training Hub",
 		desc: "Quartel-general de maratonas de programação competitiva (ICPC 2026), laboratórios PolyCTF, templates C++23 e CLI cpt.",
 		badge: "Alto Rendimento",
-		url: "https://github.com/GabrielFrigo4/training",
+		url: "https://edu.gabrielfrigo.dev.br",
 		color: "#d2a8ff",
 	},
 	{
@@ -36,7 +36,7 @@ export const hubs = [
 		title: "Personal Hub",
 		desc: "Engines gráficas (SDL3/WebGPU), Standard BSD Library (C23), protocolos e servidores de sockets.",
 		badge: "Laboratório Autoral",
-		url: "https://github.com/GabrielFrigo4/personal",
+		url: "https://hub.gabrielfrigo.dev.br",
 		color: "#ff7b72",
 	},
 	{
@@ -44,7 +44,7 @@ export const hubs = [
 		title: "Venture Hub",
 		desc: "Produtos digitais aplicados ao mercado, otimização logística com Google OR-Tools, Go e PocketBase.",
 		badge: "Soluções Comerciais",
-		url: "https://github.com/GabrielFrigo4/venture",
+		url: "https://vnt.gabrielfrigo.dev.br",
 		color: "#39c5bb",
 	},
 ];
